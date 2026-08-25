@@ -1,0 +1,218 @@
+/*
+Algumas informações úteis e dicas:
+  - Fontes disponíveis:
+    font-family: 'Roboto', sans-serif;
+    font-family: 'Permanent Marker', cursive;
+  - Cores:
+    Tons de amarelo:
+      #e4fc2b
+      #e0d426
+      #f7d736
+      #e0af26
+      #fcb02b
+    Tons de cinza:
+      #2c2c2c
+      #4c4c4c
+    Cores dos cards:
+      #ead3a7
+      #9de0f5
+      #ef89ba
+      #fae890
+      #abe9c1
+  - Sombra: https://codepen.io/sdthornton/pen/wBZdXq
+ */
+
+html,
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+.logo{
+  width: 85px;
+  margin: 6px;
+}
+
+.appbar{
+  display: flex;
+  align-items: center;
+  background-color: #f7d736;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.subtitle{
+  margin-left: 18px;
+}
+
+.form-card{
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  max-width: 375px;
+  height: 120px;
+  margin: 2rem auto;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+}
+
+.form-card-title{
+  border-width: medium;
+  border-style: none;
+  border-color: currentcolor;
+  border-image: none;
+  font-family: inter, sans-serif;
+  height: 16px;
+}
+
+.autoresize{
+  border: none;
+  font-family: 'inter', sans-serif;
+  resize: none;
+}
+
+
+
+/* Você pode usar o CSS comentado abaixo, se ajudar */
+/* Fonte: https://codepen.io/CrisWoler/pen/ogXBLj */
+.btn {
+  position: relative;
+  display: block;
+  padding: 10px 15px;
+
+  overflow: hidden;
+
+  border-width: 0;
+  outline: none;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+
+  background-color: #f7d736;
+
+  transition: background-color 0.3s;
+}
+
+.btn > * {
+  position: relative;
+}
+
+.btn:before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  display: block;
+  width: 0;
+  padding-top: 0;
+
+  border-radius: 100%;
+
+  background-color: rgba(236, 240, 241, 0.3);
+
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  -o-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.btn:active:before {
+  width: 120%;
+  padding-top: 120%;
+
+  transition: width 0.2s ease-out, padding-top 0.2s ease-out;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: space-around;
+  row-gap: 48px;
+  column-gap: 12px;
+  margin: 40px auto;
+  padding: 0 40px;
+}
+
+.card {
+  width: 195px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-family: "Permanent Marker", cursive;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.card-color-1 {
+  background-color: #ead3a7;
+}
+
+.card-color-2 {
+  background-color: #9de0f5;
+}
+
+.card-color-3 {
+  background-color: #ef89ba;
+}
+
+.card-color-4 {
+  background-color: #fae890;
+}
+
+.card-color-5 {
+  background-color: #abe9c1;
+}
+
+.card-rotation-1 {
+  transform: rotate(-10deg);
+}
+
+.card-rotation-2 {
+  transform: rotate(-8deg);
+}
+
+.card-rotation-3 {
+  transform: rotate(-6deg);
+}
+
+.card-rotation-4 {
+  transform: rotate(-4deg);
+}
+
+.card-rotation-5 {
+  transform: rotate(-2deg);
+}
+
+.card-rotation-6 {
+  transform: rotate(0deg);
+}
+
+.card-rotation-7 {
+  transform: rotate(2deg);
+}
+
+.card-rotation-8 {
+  transform: rotate(4deg);
+}
+
+.card-rotation-9 {
+  transform: rotate(6deg);
+}
+
+.card-rotation-10 {
+  transform: rotate(8deg);
+}
+
+.card-rotation-11 {
+  transform: rotate(10deg);
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "titulo": "Receita de miojo",
+    "detalhes": "Bata com um martelo antes de abrir o pacote. Misture o tempero, coloque em uma vasilha e aproveite seu snack :)"
+  },
+  {
+    "id": 2,
+    "titulo": "Pão doce",
+    "detalhes": "Abra o pão e coloque o seu suco em pó favorito."
+  },
+  {
+    "id": 3,
+    "titulo": "Sorvete com cristais de leite",
+    "detalhes": "Sirva o seu sorvete favorito em uma vasilha e jogue leite em cima."
+  },
+  {
+    "id": 4,
+    "titulo": "Iogurte natural",
+    "detalhes": "Deixe o leite fora da geladeira (esse é mentira, não faça isso)."
+  },
+  {
+    "id": 5,
+    "titulo": "Homer Simpson",
+    "detalhes": "~( 8(|)"
+  },
+  {
+    "id": 6,
+    "titulo": "Numero mágico",
+    "detalhes": "142857"
+  },
+  {
+    "id": 7,
+    "titulo": "Série da Fundação - Isaac Asimov",
+    "detalhes": "É boa, leia."
+  },
+  {
+    "id": 8,
+    "titulo": "Sorvete de banana",
+    "detalhes": "Coloque a banana no congelador e espere."
+  },
+  {
+    "id": 9,
+    "titulo": "Konami code easter eggs",
+    "detalhes": "Cultura nerd. Procure no Google."
+  },
+  {
+    "id": 10,
+    "titulo": "Google gravity",
+    "detalhes": "Esse também"
+  }
+]

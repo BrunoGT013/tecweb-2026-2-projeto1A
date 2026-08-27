@@ -56,6 +56,37 @@ def parse_id(value):
         return None
 
 
+def find_note(request):
+    """Busca a anotação pedida na query string. Ex.: '/delete?id=3'."""
+    note_id = parse_id(extract_query_params(request).get('id'))
+    return database.get_note(note_id) if note_id is not None else None
+
+
+def edit(request):
+    """Rota '/edit': mostra o formulário preenchido (GET) e salva (POST)."""
+    if extract_method(request) == 'POST':
+        form_data = parse_form_data(extract_body(request))
+        note_id = parse_id(form_data.get('id'))
+        if note_id is not None:
+            database.update_note(
+                note_id,
+                form_data.get('titulo', '').strip(),
+                form_data.get('detalhes', '').strip(),
+            )
+        return redirect_home()
+
+    note = find_note(request)
+    if note is None:
+        return not_found(request)
+
+    page = load_template('edit.html').format(
+        id=note['id'],
+        titulo=escape_html(note['titulo']),
+        detalhes=escape_html(note['detalhes']),
+    )
+    return build_response(page)
+
+
 def delete(request):
     """Rota '/delete': confirma (GET) e efetiva (POST) a exclusão de uma anotação."""
     if extract_method(request) == 'POST':
@@ -65,8 +96,7 @@ def delete(request):
             database.delete_note(note_id)
         return redirect_home()
 
-    note_id = parse_id(extract_query_params(request).get('id'))
-    note = database.get_note(note_id) if note_id is not None else None
+    note = find_note(request)
     if note is None:
         return not_found(request)
 

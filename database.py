@@ -70,6 +70,15 @@ def get_note(note_id):
     return dict(row) if row is not None else None
 
 
+def update_note(note_id, titulo, detalhes):
+    """Grava o novo título e detalhes da anotação de id informado."""
+    with connect() as connection:
+        connection.execute(
+            'UPDATE notes SET titulo = ?, detalhes = ? WHERE id = ?',
+            (titulo, detalhes, note_id),
+        )
+
+
 def delete_note(note_id):
     """Apaga a anotação de id informado."""
     with connect() as connection:

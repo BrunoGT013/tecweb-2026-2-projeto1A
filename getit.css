@@ -221,6 +221,7 @@ body {
 .card-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 12px;
   margin-top: 12px;
 }
 
@@ -263,4 +264,15 @@ body {
 
 .btn-cancel {
   background-color: #e0e0e0;
+}
+
+/* Formulário de edição: mesmo cartão do formulário de criação, porém sem
+   altura fixa, para caber os botões Salvar e Cancelar */
+.form-card-edit {
+  height: auto;
+  margin-bottom: 3rem;
+}
+
+.form-card-edit .confirm-actions {
+  margin-bottom: 0;
 }

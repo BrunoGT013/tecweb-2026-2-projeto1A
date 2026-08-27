@@ -27,6 +27,7 @@ STATIC_FILES = ('getit.css', 'getit.js')
 
 ROUTES = {
     '': views.index,
+    'edit': views.edit,
     'delete': views.delete,
 }
 

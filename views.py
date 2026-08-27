@@ -3,7 +3,7 @@
 O `servidor.py` apenas roteia as requisições; toda a lógica mora neste módulo.
 """
 
-import database
+from database import Database, Note
 from utils import (
     build_response,
     escape_html,
@@ -13,6 +13,8 @@ from utils import (
     load_template,
     parse_form_data,
 )
+
+db = Database()
 
 
 def redirect_home():
@@ -27,9 +29,9 @@ def render_note(note):
     """Renderiza um único cartão de anotação."""
     template = load_template('components/note.html')
     return template.format(
-        id=note['id'],
-        titulo=escape_html(note['titulo']),
-        detalhes=escape_html(note['detalhes']),
+        id=note.id,
+        titulo=escape_html(note.title),
+        detalhes=escape_html(note.content),
     )
 
 
@@ -37,13 +39,13 @@ def index(request):
     """Rota '/': lista as anotações (GET) e cria uma nova anotação (POST)."""
     if extract_method(request) == 'POST':
         form_data = parse_form_data(extract_body(request))
-        database.create_note(
-            form_data.get('titulo', '').strip(),
-            form_data.get('detalhes', '').strip(),
-        )
+        db.add(Note(
+            title=form_data.get('titulo', '').strip(),
+            content=form_data.get('detalhes', '').strip(),
+        ))
         return redirect_home()
 
-    cards = ''.join(render_note(note) for note in database.list_notes())
+    cards = ''.join(render_note(note) for note in db.get_all())
     page = load_template('index.html').format(cards=cards)
     return build_response(page)
 
@@ -59,7 +61,7 @@ def parse_id(value):
 def find_note(request):
     """Busca a anotação pedida na query string. Ex.: '/delete?id=3'."""
     note_id = parse_id(extract_query_params(request).get('id'))
-    return database.get_note(note_id) if note_id is not None else None
+    return db.get(note_id) if note_id is not None else None
 
 
 def edit(request):
@@ -68,11 +70,11 @@ def edit(request):
         form_data = parse_form_data(extract_body(request))
         note_id = parse_id(form_data.get('id'))
         if note_id is not None:
-            database.update_note(
-                note_id,
-                form_data.get('titulo', '').strip(),
-                form_data.get('detalhes', '').strip(),
-            )
+            db.update(Note(
+                id=note_id,
+                title=form_data.get('titulo', '').strip(),
+                content=form_data.get('detalhes', '').strip(),
+            ))
         return redirect_home()
 
     note = find_note(request)
@@ -80,9 +82,9 @@ def edit(request):
         return not_found(request)
 
     page = load_template('edit.html').format(
-        id=note['id'],
-        titulo=escape_html(note['titulo']),
-        detalhes=escape_html(note['detalhes']),
+        id=note.id,
+        titulo=escape_html(note.title),
+        detalhes=escape_html(note.content),
     )
     return build_response(page)
 
@@ -93,7 +95,7 @@ def delete(request):
         form_data = parse_form_data(extract_body(request))
         note_id = parse_id(form_data.get('id'))
         if note_id is not None:
-            database.delete_note(note_id)
+            db.delete(note_id)
         return redirect_home()
 
     note = find_note(request)
@@ -101,9 +103,9 @@ def delete(request):
         return not_found(request)
 
     page = load_template('delete.html').format(
-        id=note['id'],
-        titulo=escape_html(note['titulo']),
-        detalhes=escape_html(note['detalhes']),
+        id=note.id,
+        titulo=escape_html(note.title),
+        detalhes=escape_html(note.content),
     )
     return build_response(page)
 

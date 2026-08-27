@@ -109,5 +109,5 @@ def delete(request):
 
 
 def not_found(request):
-    """Rota inexistente: responde com o status 404."""
-    return build_response('<h1>404 - Página não encontrada</h1>', status_code=404)
+    """Rota inexistente: responde com o status 404 e a página de erro."""
+    return build_response(load_template('404.html'), status_code=404)

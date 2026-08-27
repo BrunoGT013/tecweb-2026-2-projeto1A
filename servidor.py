@@ -1,4 +1,4 @@
-lembre s"""Servidor HTTP do Get-it.
+"""Servidor HTTP do Get-it.
 
 Responsabilidade única: aceitar conexões, descobrir qual rota foi pedida e
 entregar o trabalho para o `views.py` (ou servir um arquivo estático).
@@ -27,6 +27,7 @@ STATIC_FILES = ('getit.css', 'getit.js')
 
 ROUTES = {
     '': views.index,
+    'delete': views.delete,
 }
 
 

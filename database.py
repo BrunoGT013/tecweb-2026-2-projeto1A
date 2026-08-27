@@ -60,6 +60,22 @@ def list_notes():
     return [dict(row) for row in rows]
 
 
+def get_note(note_id):
+    """Devolve uma anotação pelo id, ou None se ela não existir."""
+    with connect() as connection:
+        row = connection.execute(
+            'SELECT id, titulo, detalhes FROM notes WHERE id = ?', (note_id,)
+        ).fetchone()
+
+    return dict(row) if row is not None else None
+
+
+def delete_note(note_id):
+    """Apaga a anotação de id informado."""
+    with connect() as connection:
+        connection.execute('DELETE FROM notes WHERE id = ?', (note_id,))
+
+
 def create_note(titulo, detalhes):
     """Insere uma anotação e devolve o id gerado pelo banco."""
     with connect() as connection:

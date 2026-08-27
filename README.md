@@ -34,6 +34,7 @@ getit.js                 # sorteio de cor/rotação dos cartões (não modificar
 img/logo-getit.png       # logo
 templates/
   index.html             # página principal
+  delete.html            # confirmação antes de apagar uma anotação
   components/note.html   # cartão de uma anotação
 ```
 
@@ -42,5 +43,5 @@ templates/
 - [x] Handout 01 — servidor, rotas, arquivos estáticos, MVC e formulário de criação
 - [x] Tarefa 1 — Estilo (CSS)
 - [x] Tarefa 2 — Persistência com SQLite
-- [ ] Tarefa 3 — Deletar anotações
+- [x] Tarefa 3 — Deletar anotações
 - [ ] Tarefa 4 — Editar anotações

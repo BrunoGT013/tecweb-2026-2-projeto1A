@@ -216,3 +216,51 @@ body {
 .card-rotation-11 {
   transform: rotate(10deg);
 }
+
+/* Ação de apagar dentro do cartão */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.card-action {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  color: #4c4c4c;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.card-action:hover {
+  opacity: 1;
+}
+
+/* Página de confirmação de exclusão */
+.page-title {
+  margin-top: 2rem;
+  font-family: "Permanent Marker", cursive;
+  font-size: 1.4rem;
+  text-align: center;
+  color: #2c2c2c;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 3rem;
+}
+
+.confirm-actions .btn {
+  font-family: "Roboto", sans-serif;
+  color: #2c2c2c;
+  text-decoration: none;
+}
+
+.btn-cancel {
+  background-color: #e0e0e0;
+}

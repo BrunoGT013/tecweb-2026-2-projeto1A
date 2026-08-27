@@ -9,9 +9,18 @@ from utils import (
     escape_html,
     extract_body,
     extract_method,
+    extract_query_params,
     load_template,
     parse_form_data,
 )
+
+
+def redirect_home():
+    """Redireciona para a página inicial.
+
+    Padrão POST/Redirect/GET: evita reenviar o formulário ao recarregar.
+    """
+    return build_response('', status_code=303, headers={'Location': '/'})
 
 
 def render_note(note):
@@ -32,11 +41,40 @@ def index(request):
             form_data.get('titulo', '').strip(),
             form_data.get('detalhes', '').strip(),
         )
-        # Padrão POST/Redirect/GET: evita reenviar o formulário ao recarregar.
-        return build_response('', status_code=303, headers={'Location': '/'})
+        return redirect_home()
 
     cards = ''.join(render_note(note) for note in database.list_notes())
     page = load_template('index.html').format(cards=cards)
+    return build_response(page)
+
+
+def parse_id(value):
+    """Converte o id recebido do navegador em número. Devolve None se não for um."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def delete(request):
+    """Rota '/delete': confirma (GET) e efetiva (POST) a exclusão de uma anotação."""
+    if extract_method(request) == 'POST':
+        form_data = parse_form_data(extract_body(request))
+        note_id = parse_id(form_data.get('id'))
+        if note_id is not None:
+            database.delete_note(note_id)
+        return redirect_home()
+
+    note_id = parse_id(extract_query_params(request).get('id'))
+    note = database.get_note(note_id) if note_id is not None else None
+    if note is None:
+        return not_found(request)
+
+    page = load_template('delete.html').format(
+        id=note['id'],
+        titulo=escape_html(note['titulo']),
+        detalhes=escape_html(note['detalhes']),
+    )
     return build_response(page)
 
 

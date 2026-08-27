@@ -110,17 +110,14 @@ def load_template(name):
 
 
 def load_data(name):
-    """Carrega e converte um arquivo JSON da pasta data/. Ex.: 'notes.json'."""
+    """Carrega e converte um arquivo JSON da pasta data/. Ex.: 'notes.json'.
+
+    Usado apenas para popular o banco na primeira execução.
+    """
     filepath = DATA_DIR / name
     if not filepath.is_file():
         return []
     return json.loads(read_file(filepath).decode('utf-8'))
-
-
-def save_data(name, content):
-    """Grava um objeto Python como JSON na pasta data/."""
-    with open(DATA_DIR / name, 'w', encoding='utf-8') as file:
-        json.dump(content, file, ensure_ascii=False, indent=2)
 
 
 def guess_content_type(filepath):

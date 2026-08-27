@@ -1,4 +1,4 @@
-"""Servidor HTTP do Get-it.
+lembre s"""Servidor HTTP do Get-it.
 
 Responsabilidade única: aceitar conexões, descobrir qual rota foi pedida e
 entregar o trabalho para o `views.py` (ou servir um arquivo estático).
@@ -7,6 +7,7 @@ entregar o trabalho para o `views.py` (ou servir um arquivo estático).
 import socket
 from pathlib import Path
 
+import database
 import views
 from utils import (
     build_response,
@@ -62,6 +63,8 @@ def handle_request(request):
 
 
 def main():
+    database.setup()
+
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server_socket.bind((SERVER_HOST, SERVER_PORT))

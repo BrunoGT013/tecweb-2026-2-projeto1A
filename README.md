@@ -17,13 +17,18 @@ Depois abra <http://localhost:8080>.
 
 Não há dependências externas — apenas a biblioteca padrão do Python 3.
 
+Na primeira execução o banco `data/getit.db` é criado automaticamente e
+populado com as anotações de `data/notes.json`.
+
 ## Estrutura
 
 ```
 servidor.py              # loop de sockets e roteamento (só roteia)
 views.py                 # uma função por rota, com toda a lógica
-utils.py                 # funções auxiliares (rotas, templates, dados, respostas)
-data/notes.json          # armazenamento das anotações
+utils.py                 # funções auxiliares (rotas, templates, respostas)
+database.py              # acesso ao banco SQLite (criação, leitura, inserção)
+data/getit.db            # banco de dados (criado na primeira execução)
+data/notes.json          # anotações iniciais, usadas para popular o banco
 getit.css                # estilo da aplicação
 getit.js                 # sorteio de cor/rotação dos cartões (não modificar)
 img/logo-getit.png       # logo
@@ -36,6 +41,6 @@ templates/
 
 - [x] Handout 01 — servidor, rotas, arquivos estáticos, MVC e formulário de criação
 - [x] Tarefa 1 — Estilo (CSS)
-- [ ] Tarefa 2 — Persistência com SQLite
+- [x] Tarefa 2 — Persistência com SQLite
 - [ ] Tarefa 3 — Deletar anotações
 - [ ] Tarefa 4 — Editar anotações
